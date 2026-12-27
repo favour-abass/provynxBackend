@@ -1,0 +1,44 @@
+No contracts to compile
+
+Running Solidity tests
+
+
+Running Mocha tests
+
+
+  AnchorRegistry
+    [32m✔[39m anchors a root and stores it (1505ms)
+    [32m✔[39m emits RootAnchored (54ms)
+    [32m✔[39m rejects a duplicate period for the same tenant (66ms)
+    [32m✔[39m lets another tenant use the same period
+    [32m✔[39m rejects unauthorised callers, including the owner (40ms)
+    [32m✔[39m accepts a correct proof for every record
+    [32m✔[39m rejects a tampered record
+
+
+  7 passing (2s)
+
+
+7 passing (7 mocha)
+
+╔═══════════════════════════════════════════════════════════════════╗
+║                       Gas Usage Statistics                        ║
+╚═══════════════════════════════════════════════════════════════════╝
+╔═══════════════════════════════════════════════════════════════════╗
+║ contracts/AnchorRegistry.sol:AnchorRegistry                       ║
+╟───────────────┬────────┬─────────┬────────┬────────┬──────────────╢
+║ Function name │ Min    │ Average │ Median │ Max    │ #calls       ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ anchorRoot    │ 73407  │ 73407   │ 73407  │ 73407  │ 3            ║
+║ getRoot       │ 27872  │ 27872   │ 27872  │ 27872  │ 1            ║
+║ isAnchored    │ 25159  │ 25159   │ 25159  │ 25159  │ 1            ║
+║ verifyProof   │ 27462  │ 28070   │ 28268  │ 28283  │ 4            ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║ Deployment    │ Min    │ Average │ Median │ Max    │ #deployments ║
+╟───────────────┼────────┼─────────┼────────┼────────┼──────────────╢
+║               │ 831996 │ 831996  │ 831996 │ 831996 │ 3            ║
+╟───────────────┼────────┼─────────┴────────┴────────┴──────────────╢
+║ Bytecode size │ 3338   │                                          ║
+╚═══════════════╧════════╧══════════════════════════════════════════╝
+
+
