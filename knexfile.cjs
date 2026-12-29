@@ -10,7 +10,7 @@ module.exports = {
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
     },
-
+    seeds: { directory: "./database/seeds" },
     migrations: {
       directory: "./database/migrations",
       tableName: "knexMigrations",
