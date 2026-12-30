@@ -45,7 +45,58 @@ const lines = (v) =>
 
 // ---- record types: [field, format] in a FIXED order ----
 export const RECORD_TYPES = {
+  product: {
+    table: "products",
+    key: "productId",
+    fields: [
+      ["categoryId", id],
+      ["baseUnitId", id],
+      ["productName", text],
+      ["size", text],
+      ["allergyInfo", text],
+      ["nafdacNumber", text],
+      ["tags", json],
+      ["isActive", id],
+      ["createdAt", dateTime],
+    ],
+  },
+  batch: {
+    table: "batches",
+    key: "batchId",
+    fields: [
+      ["productId", id],
+      ["createdById", id],
+      ["batchNumber", text],
+      ["qrCodeHash", text],
+      ["manufactureDate", date],
+      ["expiryDate", date],
+      ["expectedYield", decimal],
+      ["occurredAt", dateTime],
+    ],
+  },
+  batch_completion: {
+    table: "batch_completions",
+    key: "completionId",
+    fields: [
+      ["batchId", id],
+      ["completedById", id],
+      ["actualYield", decimal],
+      ["wastageReason", text],
+      ["occurredAt", dateTime],
+    ],
+  },
+  batch_recall: {
+    table: "batch_recalls",
+    key: "recallId",
+    fields: [
+      ["batchId", id],
+      ["recalledById", id],
+      ["reason", text],
+      ["occurredAt", dateTime],
+    ],
+  },
   stage_log: {
+    table: "batch_stage_logs",
     key: "stageLogId",
     fields: [
       ["batchId", id],
@@ -55,19 +106,8 @@ export const RECORD_TYPES = {
       ["occurredAt", dateTime],
     ],
   },
-  edit: {
-    key: "editId",
-    fields: [
-      ["entityType", text],
-      ["entityId", id],
-      ["field", text],
-      ["oldValue", text],
-      ["newValue", text],
-      ["editorId", id],
-      ["editedAt", dateTime],
-    ],
-  },
   qc_check: {
+    table: "qc_checks",
     key: "qcCheckId",
     fields: [
       ["batchId", id],
@@ -78,6 +118,7 @@ export const RECORD_TYPES = {
     ],
   },
   batch_input: {
+    table: "batch_inputs",
     key: "batchInputId",
     fields: [
       ["batchId", id],
@@ -87,12 +128,27 @@ export const RECORD_TYPES = {
     ],
   },
   dispatch: {
+    table: "dispatches",
     key: "dispatchId",
     fields: [
       ["customerId", id],
       ["userId", id],
       ["occurredAt", dateTime],
       ["lines", lines],
+    ],
+  },
+  edit: {
+    table: "edit_log",
+    key: "editId",
+    fields: [
+      ["entityType", text],
+      ["entityId", id],
+      ["field", text],
+      ["ogValue", text],
+      ["newValue", text],
+      ["reason", text],
+      ["editorId", id],
+      ["editedAt", dateTime],
     ],
   },
 };
